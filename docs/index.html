@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPF-guided sparse GRBMs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Optimum-Path Forest-Guided Sparse Initialization of Gaussian–Bernoulli Restricted Boltzmann Machines</h1>
+      <p>João Paulo Papa and Kelton Augusto Pontara da Costa · São Paulo State University (UNESP)</p>
+      <nav aria-label="Project resources">
+        <a href="https://github.com/jppbsi/opf-grbm">Source code</a>
+        <a href="#results">Results</a>
+        <a href="#data">Download CSVs</a>
+      </nav>
+    </header>
+
+    <section aria-labelledby="method">
+      <h2 id="method">Method</h2>
+      <p>We use Optimum-Path Forest to group unlabeled grayscale training images. Within each group, graph smoothness and feature variance guide the selection of initial connections for a sparse Gaussian–Bernoulli restricted Boltzmann machine. RigL-style rewiring updates the connections during training at a fixed connection budget.</p>
+    </section>
+
+    <section aria-labelledby="results">
+      <h2 id="results">Results</h2>
+      <p>Across 45 paired comparisons with a degree-preserving shuffle, OPF–RigL achieved lower test RMSE in 42 and higher continuous pseudo-log-likelihood (PLL) in 41. Against random initialization, the outcome varied by dataset. In the shared-graph clustering comparison with 2,000 training images, K-means achieved the lowest mean RMSE on all three datasets.</p>
+      <figure>
+        <img src="assets/training_size.png" alt="Three panels show mean test RMSE by training-set size for the RigL baseline, OPF–RigL and Shuffled–RigL." width="1450">
+        <figcaption>Mean test RMSE across five seeds. Test splits contain 10,000 images for Fashion-MNIST and MNIST and 18,800 for EMNIST Balanced.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/fashion_reconstructions.png" alt="Eight original Fashion-MNIST images and their reconstructions from the RigL baseline, OPF–RigL and Shuffled–RigL." width="1450" loading="lazy">
+        <figcaption>Fashion-MNIST test reconstructions from models trained with 2,000 images and seed 43.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="data">
+      <h2 id="data">Result files</h2>
+      <ul>
+        <li><a href="results/analysis_scale/summary.csv">Training-size summary</a> · <a href="results/analysis_scale/all_test_runs.csv">RMSE by seed</a></li>
+        <li><a href="results/analysis_pll/pll_summary.csv">Continuous PLL summary</a> · <a href="results/analysis_pll/pll_by_seed.csv">PLL by seed</a></li>
+        <li><a href="results/analysis_clustering/summary.csv">Clustering comparison summary</a> · <a href="results/analysis_clustering/by_seed.csv">Clustering results by seed</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
